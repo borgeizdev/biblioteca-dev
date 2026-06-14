@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Devolver Livro{% endblock %}
+
+{% block conteudo %}
+<div class="page-header">
+    <div>
+        <p class="text-muted mb-1" style="font-size:0.85rem;">Empréstimos</p>
+        <h1 class="page-title">Devolver Livro</h1>
+    </div>
+</div>
+
+{% if erro %}
+<div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:0.85rem 1rem;color:#be123c;font-size:0.875rem;margin-bottom:1.5rem;">
+    <i class="bi bi-exclamation-circle me-1"></i> {{ erro }}
+</div>
+{% endif %}
+
+{% if not livros %}
+<div class="empty-state">
+    <i class="bi bi-check-circle"></i>
+    Nenhum livro emprestado no momento.
+</div>
+{% else %}
+<div style="max-width:480px;">
+    <form method="POST">
+        <div class="mb-4">
+            <label class="form-label">Livro a devolver</label>
+            <select class="form-select" name="livro_id">
+                {% for livro in livros %}
+                <option value="{{ livro[0] }}">{{ livro[1] }} — {{ livro[2] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Confirmar Devolução</button>
+            <a href="/emprestimos" class="btn btn-light border">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

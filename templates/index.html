@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block titulo %}Início — Biblioteca Dev{% endblock %}
+
+{% block conteudo %}
+<div class="page-header">
+    <div>
+        <p class="text-muted mb-1" style="font-size:0.85rem;">Visão geral</p>
+        <h1 class="page-title">Painel da Biblioteca</h1>
+    </div>
+</div>
+
+<div class="row g-3 mb-5">
+    <div class="col-6 col-lg-3">
+        <div style="background:#eff6ff;border-radius:12px;padding:1.25rem 1.5rem;">
+            <div style="font-size:0.8rem;font-weight:600;color:#3b82f6;margin-bottom:0.5rem;">
+                <i class="bi bi-books me-1"></i> Total de livros
+            </div>
+            <div style="font-size:2rem;font-weight:700;color:#1e3a5f;">{{ total_livros }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div style="background:#f0fdf4;border-radius:12px;padding:1.25rem 1.5rem;">
+            <div style="font-size:0.8rem;font-weight:600;color:#16a34a;margin-bottom:0.5rem;">
+                <i class="bi bi-check-circle me-1"></i> Disponíveis
+            </div>
+            <div style="font-size:2rem;font-weight:700;color:#14532d;">{{ disponiveis }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div style="background:#fefce8;border-radius:12px;padding:1.25rem 1.5rem;">
+            <div style="font-size:0.8rem;font-weight:600;color:#ca8a04;margin-bottom:0.5rem;">
+                <i class="bi bi-people me-1"></i> Usuários
+            </div>
+            <div style="font-size:2rem;font-weight:700;color:#713f12;">{{ total_usuarios }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div style="background:#fff1f2;border-radius:12px;padding:1.25rem 1.5rem;">
+            <div style="font-size:0.8rem;font-weight:600;color:#e11d48;margin-bottom:0.5rem;">
+                <i class="bi bi-clock-history me-1"></i> Em aberto
+            </div>
+            <div style="font-size:2rem;font-weight:700;color:#881337;">{{ em_aberto }}</div>
+        </div>
+    </div>
+</div>
+
+<p style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#94a3b8;margin-bottom:1rem;">
+    Ações rápidas
+</p>
+<div class="row g-3">
+    <div class="col-6 col-lg-3">
+        <a href="/cadastrar_livro" class="text-decoration-none">
+            <div style="border:1.5px solid #e2e8f0;border-radius:12px;padding:1.25rem;text-align:center;transition:all 0.15s;" onmouseover="this.style.borderColor='#3b82f6';this.style.background='#eff6ff'" onmouseout="this.style.borderColor='#e2e8f0';this.style.background='#fff'">
+                <i class="bi bi-plus-circle" style="font-size:1.5rem;color:#3b82f6;"></i>
+                <div style="font-size:0.85rem;font-weight:600;color:#334155;margin-top:0.5rem;">Cadastrar Livro</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a href="/cadastrar_usuario" class="text-decoration-none">
+            <div style="border:1.5px solid #e2e8f0;border-radius:12px;padding:1.25rem;text-align:center;transition:all 0.15s;" onmouseover="this.style.borderColor='#ca8a04';this.style.background='#fefce8'" onmouseout="this.style.borderColor='#e2e8f0';this.style.background='#fff'">
+                <i class="bi bi-person-plus" style="font-size:1.5rem;color:#ca8a04;"></i>
+                <div style="font-size:0.85rem;font-weight:600;color:#334155;margin-top:0.5rem;">Cadastrar Usuário</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a href="/emprestar" class="text-decoration-none">
+            <div style="border:1.5px solid #e2e8f0;border-radius:12px;padding:1.25rem;text-align:center;transition:all 0.15s;" onmouseover="this.style.borderColor='#16a34a';this.style.background='#f0fdf4'" onmouseout="this.style.borderColor='#e2e8f0';this.style.background='#fff'">
+                <i class="bi bi-box-arrow-right" style="font-size:1.5rem;color:#16a34a;"></i>
+                <div style="font-size:0.85rem;font-weight:600;color:#334155;margin-top:0.5rem;">Emprestar Livro</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-lg-3">
+        <a href="/devolver" class="text-decoration-none">
+            <div style="border:1.5px solid #e2e8f0;border-radius:12px;padding:1.25rem;text-align:center;transition:all 0.15s;" onmouseover="this.style.borderColor='#e11d48';this.style.background='#fff1f2'" onmouseout="this.style.borderColor='#e2e8f0';this.style.background='#fff'">
+                <i class="bi bi-box-arrow-in-left" style="font-size:1.5rem;color:#e11d48;"></i>
+                <div style="font-size:0.85rem;font-weight:600;color:#334155;margin-top:0.5rem;">Devolver Livro</div>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

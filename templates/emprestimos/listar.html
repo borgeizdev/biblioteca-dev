@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Empréstimos{% endblock %}
+
+{% block conteudo %}
+<div class="page-header">
+    <div>
+        <p class="text-muted mb-1" style="font-size:0.85rem;">Histórico</p>
+        <h1 class="page-title">Empréstimos</h1>
+    </div>
+    <a href="/emprestar" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Emprestar Livro
+    </a>
+</div>
+
+{% if emprestimos %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Usuário</th>
+            <th>Empréstimo</th>
+            <th>Devolução</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for emp in emprestimos %}
+        <tr>
+            <td style="color:#94a3b8;">#{{ emp[0] }}</td>
+            <td style="font-weight:500;">{{ emp[1] }}</td>
+            <td>{{ emp[2] }}</td>
+            <td>{{ emp[3] }}</td>
+            <td>
+                {% if emp[4] %}
+                {{ emp[4] }}
+                {% else %}
+                <span class="badge" style="background:#fff1f2;color:#e11d48;">Em aberto</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <i class="bi bi-journal-text"></i>
+    Nenhum empréstimo realizado ainda.
+</div>
+{% endif %}
+{% endblock %}

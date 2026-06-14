@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Livros{% endblock %}
+
+{% block conteudo %}
+<div class="page-header">
+    <div>
+        <p class="text-muted mb-1" style="font-size:0.85rem;">Acervo</p>
+        <h1 class="page-title">Livros</h1>
+    </div>
+    <a href="/cadastrar_livro" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Cadastrar Livro
+    </a>
+</div>
+
+{% if livros %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for livro in livros %}
+        <tr>
+            <td style="color:#94a3b8;">#{{ livro[0] }}</td>
+            <td style="font-weight:500;">{{ livro[1] }}</td>
+            <td>{{ livro[2] }}</td>
+            <td>
+                {% if livro[3] == 1 %}
+                <span class="badge" style="background:#dcfce7;color:#15803d;">Disponível</span>
+                {% else %}
+                <span class="badge" style="background:#fee2e2;color:#dc2626;">Emprestado</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <i class="bi bi-book"></i>
+    Nenhum livro cadastrado ainda.
+</div>
+{% endif %}
+{% endblock %}
